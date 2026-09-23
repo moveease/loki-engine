@@ -4,6 +4,7 @@ import com.moveease.lokiengine.dto.InquiryRequest;
 import com.moveease.lokiengine.exception.ResourceNotFoundException;
 import com.moveease.lokiengine.model.Inquiry;
 import com.moveease.lokiengine.model.InquiryStatus;
+import com.moveease.lokiengine.model.Quote;
 import com.moveease.lokiengine.repository.InquiryRepository;
 import org.springframework.stereotype.Service;
 
@@ -50,6 +51,16 @@ public class InquiryService {
                         new ResourceNotFoundException("Inquiry not found"));
 
         inquiry.setStatus(status);
+
+        return inquiryRepository.save(inquiry);
+    }
+    public Inquiry updateQuote(Long inquiryId, Quote quote) {
+
+        Inquiry inquiry = inquiryRepository.findById(inquiryId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Inquiry not found"));
+
+        inquiry.setQuote(quote);
 
         return inquiryRepository.save(inquiry);
     }

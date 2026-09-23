@@ -2,12 +2,14 @@ package com.moveease.lokiengine.controller;
 
 import com.moveease.lokiengine.dto.UpdateInquiryStatusRequest;
 import com.moveease.lokiengine.dto.UserResponse;
+import com.moveease.lokiengine.exception.ResourceNotFoundException;
 import com.moveease.lokiengine.model.Inquiry;
 import com.moveease.lokiengine.repository.UserRepository;
 import com.moveease.lokiengine.service.InquiryService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import com.moveease.lokiengine.dto.AddUpdateQuote;
 import java.util.List;
 
 /**
@@ -48,5 +50,21 @@ public class AdminController {
         return ResponseEntity.ok(
                 inquiryService.updateStatus(id, request.getStatus())
         );
+    }
+    @PostMapping("/inquiries/{id}/quote")
+    public ResponseEntity<?> updateQuote(
+            @PathVariable Long id,
+            @RequestBody(required = false) AddUpdateQuote quote
+    ) {
+        if (quote == null || quote.getQuote() == null || quote.getQuote().getQuote() == null) {
+            return ResponseEntity.badRequest().body("Quote value is required");
+        }
+
+        try {
+            Inquiry updated = inquiryService.updateQuote(id, quote.getQuote());
+            return ResponseEntity.ok(updated);
+        } catch (ResourceNotFoundException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        }
     }
 }

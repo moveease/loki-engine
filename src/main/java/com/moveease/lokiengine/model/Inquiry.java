@@ -39,6 +39,9 @@ public class Inquiry {
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
+    @Embedded
+    private Quote quote = new Quote();
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private InquiryStatus status = InquiryStatus.RECEIVED;
@@ -134,5 +137,13 @@ public class Inquiry {
 
     public void setStatus(InquiryStatus status) {
         this.status = status;
+    }
+
+    public Quote getQuote() {
+        return quote;
+    }
+
+    public void setQuote(Quote quote) {
+        this.quote = quote;
     }
 }
